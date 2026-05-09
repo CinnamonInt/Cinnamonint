@@ -15,7 +15,7 @@ from src.config.settings import detect_mode, MODE_HARDENED, HISTORY_FILE
 from src.engine.processor import process
 from src.engine.spellcheck import spellcheck
 from src.cinnamonint_logging.logger import log_prompt
-from src.cinnamonint_logging.iterations import log_iteration, prune_old_iterations
+from src.cinnamonint_logging.iterations import log_iteration, prune_old_iterations, record_prompt_token_sequence
 from src.commands.dispatch import dispatch
 from src.learn.learner import check_pending_handover, handle_return_flow
 
@@ -99,6 +99,9 @@ def _process_input(user_input):
     for rec in _iteration_records:
         it_num, before, keyword, handler_path, after, duration = rec
         log_iteration(prompt_id, it_num, before, keyword, handler_path, after, duration)
+
+    # record token sequence (builds relationship graph)
+    record_prompt_token_sequence(_iteration_records)
 
     # prune old iteration data
     prune_old_iterations()

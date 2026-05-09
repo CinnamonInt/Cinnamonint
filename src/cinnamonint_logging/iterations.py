@@ -4,6 +4,7 @@ Per-prompt iteration chain tracking — log each step of sentence reduction.
 
 import sqlite3
 from src.config.settings import LOGS_DB, ITERATION_RETENTION_COUNT
+from src.cinnamonint_logging.token_edges import record_token_sequence
 
 
 def _connect():
@@ -57,3 +58,30 @@ def prune_old_iterations():
                )""",
             (ITERATION_RETENTION_COUNT,),
         )
+
+
+def record_prompt_token_sequence(iteration_records):
+    """Record which tokens fired in sequence for a prompt.
+
+    Called after all iterations are logged. Builds a token relationship graph
+    showing which tokens commonly appear together.
+
+    Args:
+        iteration_records: List of tuples (iteration_num, before, keyword, handler_path, after, duration)
+                          keyword is the token name that fired in this iteration
+
+    Example:
+        User: "5 plus 3 times 2"
+        Iterations: plus → times
+        Records: plus ──follows→ times (weight 1)
+
+    Over time, this builds a relationship graph showing which sequences are common.
+    """
+    if not iteration_records:
+        return
+
+    # Extract token sequence from iteration records (keyword is index 2)
+    token_sequence = [rec[2] for rec in iteration_records]
+
+    # Record the sequence in the token_edges table
+    record_token_sequence(token_sequence)
