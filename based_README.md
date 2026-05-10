@@ -65,7 +65,7 @@ The behaviour of every word in all possible cases of English had to be considere
 
 The idea was **If I program and teach it one word a day, in a few years it will be intelligent enough !**. But,
 
-![Howard Stark : I was limited by the technology of my time](./memes/howard_stark.png)
+![Howard Stark : I was limited by the technology of my time](./images/memes/howard_stark.png)
 
 It was capable of processing simple natural language commands like numerical operations, setting a timer, flushing DNS settings, listing my playlist and playing the song in background and some more.
 
