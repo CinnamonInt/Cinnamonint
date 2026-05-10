@@ -4,6 +4,8 @@ A deterministic, iterative sentence-reduction engine in Python. Users type natur
 
 No neural networks. No training data. No hallucinations. Just explicit, auditable, one-word-at-a-time intelligence.
 
+![Cover Image](./images/CinnamonInt_cover_image.png)
+
 > For the origin story, philosophy, and FAQs, see [Based README.md](based_README.md).
 
 ---
@@ -427,56 +429,6 @@ No `requests`, no `numpy`, no heavyweight packages. stdlib + Rich only.
 
 ## Contributing
 
-Contributions are welcome. Please read [based_README.md](based_README.md) to understand the philosophy and core idea behind this project before submitting changes.
+Contributions are welcome — we're primarily looking for **verb tokens**, **system commands**, and **easter eggs**. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for coding standards, PR guidelines, what we need, and how to submit changes.
 
-### Coding Standards
-
-| Element | Convention | Example |
-|---------|-----------|--------|
-| Variables | `snake_case` | `token_name`, `handler_path` |
-| Functions | `snake_case` | `load_handler()`, `run_tests()` |
-| Classes | `snake_case` | `token_store` |
-| Constants | `UPPER_SNAKE_CASE` | `MAX_ITERATIONS`, `DB_PATH` |
-| Files/dirs | `snake_case` | `processor.py`, `src/engine/` |
-
-**No PascalCase or camelCase anywhere** — not in variables, functions, classes, files, or directories.
-
-Additional rules:
-- **DRY** — if logic appears 2+ times, extract into a function.
-- **Readable parent functions** — top-level functions should read as a sequence of named calls, not inline logic.
-- **No global mutable state** — pass dependencies explicitly.
-- **Classes for state, functions for stateless ops.**
-- **Minimal dependencies** — keep the dependency tree as small as possible to reduce supply chain attack surface. No unnecessary packages.
-
-### AI Assistance Policy
-
-This project was written with the help of AI (Claude). AI-assisted pull requests are accepted and encouraged — but:
-
-1. **You must manually review the code you submit.** AI-generated code that is clearly unreviewed (nonsensical variable names, dead code, hallucinated imports) will be rejected.
-2. Approximately 75% of the existing codebase has been manually reviewed by the maintainer. The same standard applies to contributions.
-3. If your PR introduces a new token, follow the handler structure defined in `skills/learn.skills.md`.
-
-### Pull Request Guidelines
-
-- All tests must pass (`python -m pytest tests/`). PRs that break existing tests will not be merged.
-- New tokens must include a test file in `tests/<category>/test_<word>.py`.
-- Do not edit `src/seed.py` or `db/registry.db` directly.
-- Do not commit `.learn_handover.json`, `__pycache__/`, or `dist/`.
-
-### Review Turnaround
-
-The maintainer is employed full-time. Pull requests are reviewed manually and with AI assistance, typically on **weekends only**. Please be patient — your contribution is appreciated.
-
-### Getting Started
-
-```bash
-# fork + clone
-git clone https://github.com/Cinnamonint/Cinnamonint.git
-cd Cinnamonint
-./setup.sh
-
-# make changes, then run tests
-python -m pytest tests/ -v
-
-# submit PR against main branch
-```
+If you want to understand the philosophy behind this project first, see [based_README.md](based_README.md).

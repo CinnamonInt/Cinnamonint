@@ -756,6 +756,8 @@ Same export logic applies to both seeded and imported tokens. Users share packag
 
 ## 10. Coding Standards
 
+> For the contributor-facing version of these rules, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ### Naming Conventions
 
 | Element | Convention | Example |

@@ -37,6 +37,8 @@ Cinnamonint is an iterative sentence-reduction engine in Python. Users type natu
 
 ## Coding Standards
 
+> Human contributors should refer to [CONTRIBUTING.md](CONTRIBUTING.md) for the full contribution guidelines.
+
 | Element | Convention | Example |
 |---------|-----------|---------|
 | Variables | `snake_case` | `token_name`, `handler_path` |
